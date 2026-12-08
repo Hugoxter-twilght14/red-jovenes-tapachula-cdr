@@ -17,6 +17,8 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ProfileForm } from "@/components/profile/ProfileForm";
 import { formatDateRange } from "@/lib/format";
+import { buttonVariants } from "@/components/ui/button";
+import { QrPreviewModal } from "@/components/qr/QrPreviewModal";
 
 export const metadata: Metadata = { title: "Mi perfil" };
 
@@ -119,8 +121,15 @@ export default async function PerfilPage() {
                             {formatDateRange(r.event.startsAt, r.event.endsAt)}
                           </p>
                         </div>
-                        <Badge variant={s.variant}>{s.text}</Badge>
-                        {/* Fase 3: aquí irá el botón "Ver QR" */}
+                        <div className="flex items-center gap-2">
+                          <Badge variant={s.variant}>{s.text}</Badge>
+                            {r.status === "CONFIRMED" && <QrPreviewModal registrationId={r.id} />}
+                            {r.status === "PENDING_PAYMENT" && (
+                              <Link href={`/pago/${r.id}`} className={buttonVariants({ size: "sm" })}>
+                                Pagar
+                              </Link>
+                            )}
+                        </div>
                       </li>
                     );
                   })}

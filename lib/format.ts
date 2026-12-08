@@ -36,3 +36,15 @@ export function formatTime(d: Date) {
     timeZone: TZ,
   }).format(d);
 }
+
+export function formatDateTime(d: Date) {
+  return new Intl.DateTimeFormat("es-MX", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+    timeZone: TZ,
+  }).format(d);
+}

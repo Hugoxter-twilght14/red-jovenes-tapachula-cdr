@@ -54,3 +54,7 @@ export function isRegistrationOpen(
 ): boolean {
   return now.getTime() < event.endsAt.getTime() - REGISTRATION_CLOSE_BEFORE_END_MS;
 }
+
+export async function getEventBySlug(slug: string) {
+  return prisma.event.findFirst({ where: { slug, published: true } });
+}
