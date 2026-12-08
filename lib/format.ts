@@ -48,3 +48,12 @@ export function formatDateTime(d: Date) {
     timeZone: TZ,
   }).format(d);
 }
+
+export function formatShortDate(d: Date) {
+  return new Intl.DateTimeFormat("es-MX", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: TZ,
+  }).format(d);
+}

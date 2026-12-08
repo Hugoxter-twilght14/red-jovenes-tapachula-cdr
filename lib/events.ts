@@ -58,3 +58,37 @@ export function isRegistrationOpen(
 export async function getEventBySlug(slug: string) {
   return prisma.event.findFirst({ where: { slug, published: true } });
 }
+
+export async function getUpcomingEventsPage(
+  excludeId: string,
+  page: number,
+  pageSize: number
+) {
+  const where = {
+    published: true,
+    endsAt: { gt: new Date() },
+    id: { not: excludeId },
+  };
+
+  const total = await prisma.event.count({ where });
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const safePage = Math.min(Math.max(1, page), totalPages);
+
+  const items = await prisma.event.findMany({
+    where,
+    orderBy: { startsAt: "asc" },
+    skip: (safePage - 1) * pageSize,
+    take: pageSize,
+    select: {
+      id: true,
+      slug: true,
+      title: true,
+      shortDesc: true,
+      imageUrl: true,
+      startsAt: true,
+      endsAt: true,
+    },
+  });
+
+  return { items, total, totalPages, page: safePage };
+}

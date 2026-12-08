@@ -9,10 +9,12 @@ import { formatDateTime, formatPrice } from "@/lib/format";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { EnrollButton } from "@/components/events/EnrollButton";
+import { parsePage } from "@/lib/pagination";
+import { UpcomingList } from "@/components/events/UpComingList";
 
 type Props = {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ qr?: string }>;
+  searchParams: Promise<{ qr?: string; page?: string }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -25,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function EventPage({ params, searchParams }: Props) {
   const { slug } = await params;
-  const { qr } = await searchParams;
+  const { qr, page } = await searchParams;
 
   const event = await getEventBySlug(slug);
   if (!event) notFound();
@@ -120,8 +122,6 @@ export default async function EventPage({ params, searchParams }: Props) {
               Cómo llegar
             </a>
           </section>
-
-          {/* Fase 5: aquí irá la sección "Próximos eventos" con paginación */}
         </div>
 
         <aside>
@@ -174,6 +174,11 @@ export default async function EventPage({ params, searchParams }: Props) {
           </Card>
         </aside>
       </div>
+      <UpcomingList
+            currentEventId={event.id}
+            currentSlug={event.slug}
+            page={parsePage(page)}
+      />
     </div>
   );
 }

@@ -91,7 +91,37 @@ async function main() {
       create: e,
     });
   }
-  console.log(`✅ ${events.length} eventos cargados`);
+  
+  // Galería de ejemplo
+  await prisma.galleryImage.deleteMany();
+  await prisma.galleryImage.createMany({
+    data: Array.from({ length: 8 }, (_, i) => ({
+      url: `https://picsum.photos/seed/galeria${i + 1}/1000/750`,
+      caption: `Momento ${i + 1}`,
+      position: i,
+    })),
+  });
+
+  // 12 eventos extra para probar la paginación de "Próximos eventos"
+  for (let i = 1; i <= 12; i++) {
+    const e = {
+      slug: `evento-de-prueba-${i}`,
+      title: `Evento de prueba ${i}`,
+      shortDesc: "Evento de ejemplo para probar la paginación.",
+      description: "Descripción de ejemplo.",
+      imageUrl: img(`prueba${i}`),
+      startsAt: at((24 + i) * DAY),
+      endsAt: at((24 + i) * DAY + 3 * HOUR),
+      locationName: "Templo CDR Tapachula",
+      address: "Tapachula, Chiapas",
+      lat: 14.9,
+      lng: -92.26,
+      priceCents: i % 3 === 0 ? 15000 : 0,
+    };
+    await prisma.event.upsert({ where: { slug: e.slug }, update: e, create: e });
+  }
+
+  console.log(`${events.length} eventos cargados`);
 }
 
 main()
