@@ -18,7 +18,7 @@ export async function confirmRegistration(
     where: { id: registrationId },
     include: { user: true, event: true },
   });
-  if (!reg) return { alreadyConfirmed: false };
+  if (!reg || !reg.user) return { alreadyConfirmed: false };
 
   try {
     await sendRegistrationEmail({

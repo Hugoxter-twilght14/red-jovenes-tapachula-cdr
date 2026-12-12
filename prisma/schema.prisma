@@ -21,6 +21,18 @@ enum PaymentStatus {
   REFUNDED
 }
 
+enum PaymentMethod {
+  STRIPE
+  CASH
+  TRANSFER
+}
+
+enum Role {
+  USER
+  STAFF
+  ADMIN
+}
+
 model User {
   id            String              @id @default(cuid())
   fullName      String
@@ -28,6 +40,7 @@ model User {
   email         String              @unique
   passwordHash  String
   emailVerified DateTime?
+  role          Role                @default(USER)
   createdAt     DateTime            @default(now())
   registrations Registration[]
   tokens        VerificationToken[]
@@ -64,12 +77,15 @@ model Event {
 
 model Registration {
   id         String             @id @default(cuid())
-  userId     String
+  userId     String?
   eventId    String
   status     RegistrationStatus @default(PENDING_PAYMENT)
   qrToken    String             @unique
   createdAt  DateTime           @default(now())
-  user       User               @relation(fields: [userId], references: [id])
+  guestName  String?
+  guestPhone String?
+  guestEmail String?
+  user       User?              @relation(fields: [userId], references: [id])
   event      Event              @relation(fields: [eventId], references: [id])
   payments   Payment[]
   attendance Attendance[]
@@ -80,11 +96,14 @@ model Registration {
 model Payment {
   id              String        @id @default(cuid())
   registrationId  String
-  stripeSessionId String        @unique
+  stripeSessionId String?       @unique
   paymentIntentId String?
+  method          PaymentMethod @default(STRIPE)
   amountCents     Int
   status          PaymentStatus @default(PENDING)
   failureReason   String?
+  recordedById    String?
+  note            String?
   createdAt       DateTime      @default(now())
   registration    Registration  @relation(fields: [registrationId], references: [id])
 }

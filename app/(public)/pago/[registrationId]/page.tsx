@@ -9,7 +9,7 @@ import { isRegistrationOpen } from "@/lib/events";
 import { formatDateRange, formatPrice } from "@/lib/format";
 import { Card, CardContent } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
-import { PayButton } from "@/components/events/PayButton";
+import { PaymentOptions } from "@/components/events/PaymentOptions";
 import { PaymentStatusPoller } from "@/components/events/PaymentStatusPoller";
 
 export const metadata: Metadata = { title: "Pago de inscripción" };
@@ -81,10 +81,7 @@ export default async function PagoPage({ params, searchParams }: Props) {
             Tu último intento de pago no se completó. Puedes intentarlo de nuevo.
           </p>
         )}
-        <PayButton registrationId={reg.id} />
-        <p className="text-center text-xs text-muted-foreground">
-          Pago seguro con Stripe. Al confirmarse el pago recibirás tu QR por correo.
-        </p>
+        <PaymentOptions registrationId={reg.id} />
       </div>
     );
   }

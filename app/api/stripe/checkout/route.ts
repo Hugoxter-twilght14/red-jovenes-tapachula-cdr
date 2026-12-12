@@ -42,7 +42,7 @@ export async function POST(req: Request) {
     const checkout = await getStripe().checkout.sessions.create({
       mode: "payment",
       locale: "es",
-      customer_email: reg.user.email,
+      customer_email: reg.user?.email,
       client_reference_id: reg.id,
       line_items: [
         {

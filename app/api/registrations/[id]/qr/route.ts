@@ -25,7 +25,7 @@ export async function GET(
   return NextResponse.json(
     {
       qr: await qrDataUrl(reg.qrToken),
-      fullName: reg.user.fullName,
+      fullName: reg.user?.fullName ?? reg.guestName ?? "",
       eventTitle: reg.event.title,
       dateText: formatDateRange(reg.event.startsAt, reg.event.endsAt),
       timeText: `${formatTime(reg.event.startsAt)} a ${formatTime(reg.event.endsAt)}`,
