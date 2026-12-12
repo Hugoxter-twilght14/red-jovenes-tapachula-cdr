@@ -124,3 +124,15 @@ model GalleryImage {
   caption  String?
   position Int     @default(0)
 }
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  actorName String
+  section   String
+  action    String
+  details   String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
