@@ -7,7 +7,7 @@ export function Footer() {
   return (
     <footer className="border-t bg-muted/40 py-6">
       <p className="mx-auto max-w-5xl px-4 text-center text-sm text-muted-foreground">
-        RED Jóvenes CDR Tapachula {range} | development for HBStudios
+        RED Jóvenes CDR Tapachula 2026 - {range} | developed by HBStudios
       </p>
     </footer>
   );
